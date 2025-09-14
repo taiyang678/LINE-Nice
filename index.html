@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="3;url=" id="redirect">
+    <title>LINE 轮流跳转</title>
+    <script>
+        // 存储跳转的链接
+        var links = [
+            "https://line.me/ti/p/LSXq8D6bWB",   // LINE 1
+            "https://line.me/ti/p/eqJen-cZLh",   // LINE 2
+            "https://line.me/ti/p/mmZCTGpM2d",   // LINE 3
+            "https://line.me/ti/p/Qx2n-C6CVC",   // LINE 4
+            "https://line.me/ti/p/A_mywPXtrG"    // LINE 5
+        ];
+
+        // 轮流跳转：计数器初始值为 0
+        var counter = localStorage.getItem("counter") ? parseInt(localStorage.getItem("counter")) : 0;
+
+        // 获取当前跳转的链接
+        var currentLink = links[counter];
+
+        // 设置跳转时间（3秒后）
+        setTimeout(function() {
+            window.location.href = currentLink;
+        }, 3000);  // 跳转时间为3秒
+
+        // 增加计数器并存储（循环跳转）
+        counter = (counter + 1) % links.length;
+        localStorage.setItem("counter", counter);  // 存储计数器
+    </script>
+</head>
+<body>
+    <p>転送中です。少々お待ちください。</p>
+</body>
+</html>
